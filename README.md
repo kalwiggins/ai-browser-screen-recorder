@@ -140,9 +140,10 @@ Pull requests welcome, especially new example flows and engine improvements. See
 
 ## Made by
 
-Built by **Kal Wiggins**, founder of an ecommerce agency, for his own tutorials and demos.
+Built by **Kal Wiggins**, founder of [Epic Design Labs](https://www.epicdesignlabs.com), for his own tutorials and demos.
 
-- Ecom Pod: [ecompod.com](https://ecompod.com) and [YouTube](https://www.youtube.com/@kalwiggins)
+- Epic Design Labs: [epicdesignlabs.com](https://www.epicdesignlabs.com)
+- YouTube: [youtube.com/@kalwiggins](https://www.youtube.com/@kalwiggins)
 - LinkedIn: [linkedin.com/in/kalwiggins](https://www.linkedin.com/in/kalwiggins/)
 
 ## License
