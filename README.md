@@ -142,7 +142,7 @@ Pull requests welcome, especially new example flows and engine improvements. See
 
 Built by **Kal Wiggins**, founder of an ecommerce agency, for his own tutorials and demos.
 
-- Ecom Pod on YouTube: [youtube.com/@kalwiggins](https://www.youtube.com/@kalwiggins)
+- Ecom Pod: [ecompod.com](https://ecompod.com) and [YouTube](https://www.youtube.com/@kalwiggins)
 - LinkedIn: [linkedin.com/in/kalwiggins](https://www.linkedin.com/in/kalwiggins/)
 
 ## License
