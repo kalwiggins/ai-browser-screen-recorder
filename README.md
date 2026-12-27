@@ -2,6 +2,10 @@
 
 Record clean, polished screen recordings of any website, without sitting there clicking.
 
+![A product being added in a BigCommerce admin, recorded by this tool: drawn cursor, real typing, no human at the mouse](docs/demo.gif)
+
+*Recorded by this tool, no one at the mouse (shown at 8× speed). This is chapter 4 of the BigCommerce example: a full product with variants, inventory, dimensions and SEO.*
+
 You describe a walkthrough. An AI coding assistant (Claude, Cursor, Copilot, whatever you use) or you writes it as a short "flow" file. The recorder plays it in a real browser, off screen at exactly 1920×1080, with a smooth drawn cursor that glides to every click and key-by-key typing, and saves a sharp 1080p MP4 ready for your editor.
 
 No extension banners, no "Chrome is being controlled by automated software" bar, no shaky mouse, no typos, no dead air you have to cut. Retake it as many times as you like, and every take is identical.
