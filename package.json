@@ -1,0 +1,22 @@
+{
+  "name": "ai-browser-screen-recorder",
+  "version": "0.1.0",
+  "description": "Record clean, scripted screen recordings of any website: an AI (or you) writes the flow, a real browser plays it off screen with a smooth cursor and real typing, and you get a sharp 1080p MP4.",
+  "license": "MIT",
+  "author": "Kal Wiggins",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "keywords": ["screen recorder", "screencast", "playwright", "tutorial", "ai", "browser automation", "video"],
+  "scripts": {
+    "record": "node record.mjs",
+    "login": "node record.mjs login",
+    "hello": "node record.mjs examples/hello/flow.mjs",
+    "bc": "FLOWS_DIR=examples/bigcommerce/flows node --env-file-if-exists=.env record.mjs",
+    "bc:seed": "node --env-file=.env examples/bigcommerce/seed.mjs",
+    "bc:images": "node --env-file=.env examples/bigcommerce/gen-images.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "ffmpeg-static": "^5.2.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+profile/
+videos/
+logs/
+assets/
+.env
+.run-count
+.recording.lock
+.DS_Store

@@ -1,0 +1,25 @@
+# Notes for AI coding assistants
+
+This repo records scripted screen recordings of websites. The person describes a walkthrough; you write it as a flow file; they run it; you read the log and fix it.
+
+## The loop
+1. **Learn the real screens first.** If you can browse, walk the pages live and note the exact button text, labels and roles. If you can't, ask the person to run the flow with `WATCH=1` once, or to share screenshots. Don't guess selectors from memory: web apps change their UI often.
+2. **Write the flow** (see `examples/hello/flow.mjs` for the shape and `examples/bigcommerce/flows/` for real ones). Use Playwright locators, preferring `getByRole`, `getByLabel` and `getByText` over CSS classes.
+3. **The person runs it:** `node record.mjs path/to/flow.mjs`.
+4. **Read `logs/latest.log`.** It holds every `step()` label, every `soft()` step that was skipped and why, and the error if the take stopped. When a take stops, `videos/error.png` shows the page at that moment.
+5. **Fix and run again.** Each take is numbered, so nothing is lost.
+
+## Rules for good takes
+- Wrap optional or fragile steps in `soft('name', async () => ...)` so one mismatch doesn't end the take.
+- Use the actor's `click`, `type` and `hover`, not `page.click` or `locator.fill`: those skip the visible cursor and typing, and the video looks robotic.
+- Add `wait()` beats where the viewer needs a moment to read.
+- Put setup and cleanup (creating or deleting test data) in `prepare({ fresh })`, ideally through the site's API, off camera.
+- If the page lives inside an iframe, search both (see `examples/bigcommerce/lib/ui.mjs` for a `find()` helper that checks the page and an iframe and returns the first visible match).
+- Never type passwords, card numbers or API keys from a flow, and never script around a CAPTCHA. Use `pauseForYou('...')` and let the person do it in the window (`watch = true`).
+- Keep secrets in `.env` (git-ignored), never in flow files, and never print them.
+
+## Files
+- `record.mjs`: the runner (finds the flow, opens the browser, records, saves the MP4).
+- `lib/engine.mjs`: browser, cursor, actor and recorder. Site-agnostic.
+- `lib/log.mjs`: copies console output into `logs/`.
+- `examples/`: flows. Site-specific helpers live next to their flows, not in `lib/`.
