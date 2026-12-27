@@ -143,7 +143,7 @@ Pull requests welcome, especially new example flows and engine improvements. See
 Built by **Kal Wiggins**, founder of [Epic Design Labs](https://www.epicdesignlabs.com), for his own tutorials and demos.
 
 - Epic Design Labs: [epicdesignlabs.com](https://www.epicdesignlabs.com)
-- YouTube: [youtube.com/@kalwiggins](https://www.youtube.com/@kalwiggins)
+- Ecom Pod on YouTube: [youtube.com/@kalwiggins](https://www.youtube.com/@kalwiggins)
 - LinkedIn: [linkedin.com/in/kalwiggins](https://www.linkedin.com/in/kalwiggins/)
 
 ## License
