@@ -138,6 +138,13 @@ Each take gets its own number (`-take01`, `-take02`...), so nothing is overwritt
 
 Pull requests welcome, especially new example flows and engine improvements. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Made by
+
+Built by **Kal Wiggins**, founder of an ecommerce agency, for his own tutorials and demos.
+
+- Ecom Pod on YouTube: [youtube.com/@kalwiggins](https://www.youtube.com/@kalwiggins)
+- LinkedIn: [linkedin.com/in/kalwiggins](https://www.linkedin.com/in/kalwiggins/)
+
 ## License
 
 [MIT](LICENSE) © Kal Wiggins
