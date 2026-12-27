@@ -1,0 +1,9 @@
+{
+  "cursor": "arrow",
+  "cursorSize": 28,
+  "cursorSpeed": 1,
+  "smoothness": 1,
+  "typingDelay": 55,
+  "clickRipple": true,
+  "fps": 30
+}

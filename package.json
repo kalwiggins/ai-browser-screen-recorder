@@ -6,7 +6,7 @@
   "author": "Kal Wiggins",
   "type": "module",
   "engines": { "node": ">=20" },
-  "keywords": ["screen recorder", "screencast", "playwright", "tutorial", "ai", "browser automation", "video"],
+  "keywords": ["screen recorder", "screencast", "demo video", "product demo", "playwright", "ai", "browser automation", "video"],
   "scripts": {
     "record": "node record.mjs",
     "login": "node record.mjs login",

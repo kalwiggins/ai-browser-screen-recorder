@@ -1,23 +1,34 @@
 # AI Browser Screen Recorder
 
-Record clean, polished screen recordings of any website, without sitting there clicking.
+**Never re-record a screen demo again.**
 
-![A product being added in a BigCommerce admin, recorded by this tool: drawn cursor, real typing, no human at the mouse](docs/demo.gif)
+Describe what you want to show. An AI coding assistant (Claude, Cursor, Copilot, whatever you use) or you writes it as a short "flow" file. The recorder plays it in a real browser, off screen at an exact size, with a smooth drawn cursor that glides to every click and key-by-key typing, and saves a sharp MP4 ready for your editor.
 
-*Recorded by this tool, no one at the mouse (shown at 8× speed). This is chapter 4 of the BigCommerce example: a full product with variants, inventory, dimensions and SEO.*
+![A product being added in a web admin, recorded by this tool: drawn cursor, real typing, no human at the mouse](docs/demo.gif)
 
-You describe a walkthrough. An AI coding assistant (Claude, Cursor, Copilot, whatever you use) or you writes it as a short "flow" file. The recorder plays it in a real browser, off screen at exactly 1920×1080, with a smooth drawn cursor that glides to every click and key-by-key typing, and saves a sharp 1080p MP4 ready for your editor.
+*Recorded by this tool, with no one at the mouse (shown at 8× speed).*
 
-No extension banners, no "Chrome is being controlled by automated software" bar, no shaky mouse, no typos, no dead air you have to cut. Retake it as many times as you like, and every take is identical.
+No fumbled clicks, no typos, no dead air, no extension banners or "controlled by automated software" bar. Every take is identical, so when the app changes you edit one line and run it again.
 
-It was built in a day to record a 16-chapter BigCommerce beginner tutorial. That whole tutorial is included as an example.
+## Use it for
 
-## Good for
+- **Product demos and launch videos:** the same flawless walkthrough every time
+- **Portfolio videos:** looping walkthroughs of sites you've built
+- **Tutorials and courses:** record the screens first, narrate after
+- **Onboarding and help docs:** keep videos current when the UI changes
+- **Changelogs and release notes:** a short clip of each new feature
+- **Bug reports:** the exact steps, recorded the same way every time
+- **Social clips:** vertical 1080×1920 for Shorts, Reels and TikTok
 
-- Software tutorials and course videos
-- Product demos and feature walkthroughs
-- Looping storefront or portfolio videos
-- Re-recording a video when the app's screens change (edit the flow, run it again)
+## Make it yours
+
+Cursor style and size (arrow, hand, dot or your own image), mouse speed, smoothness and easing, typing speed, click effects, video size and frame rate are all options. Set them per take, per flow, or once in a config file:
+
+```bash
+node record.mjs demo.mjs --cursor=pointer --cursor-speed=1.5 --typing-delay=30 --fps=60
+```
+
+Every option is in [docs/OPTIONS.md](docs/OPTIONS.md), or run `node record.mjs --help`.
 
 ## How it works
 
@@ -106,16 +117,19 @@ Sign in in the window that opens, then close it. The sign-in is kept in `profile
 | `node record.mjs <flow> --fresh` | Retake: the flow's `prepare` resets what the last take made |
 | `WATCH=1 node record.mjs <flow>` | Watch it live instead of off screen |
 | `node record.mjs login <url>` | Sign in once in the recorder's own browser profile |
+| `node record.mjs --help` | Every option, with its default |
+| `node record.mjs <flow> --cursor=dot ...` | Any option as a flag (see [docs/OPTIONS.md](docs/OPTIONS.md)) |
 
 Each take gets its own number (`-take01`, `-take02`...), so nothing is overwritten.
 
-## Example: a full BigCommerce tutorial
+## Examples
 
-[`examples/bigcommerce/`](examples/bigcommerce/) has the 12 flows used for a BigCommerce beginner tutorial (trial sign-up, settings, categories, products, images, themes, homepage, pages, shipping, tax, payments and a test order), plus a seed script that sets a demo store to a known state through the API, so every chapter can be retaken from the same starting point.
+- [`examples/hello/`](examples/hello/): a Wikipedia search. No account needed; start here.
+- [`examples/bigcommerce/`](examples/bigcommerce/): a real-world example. This project was built in a day to record a full ecommerce admin tutorial, and those flows are included: 12 flows used for a BigCommerce beginner tutorial (trial sign-up, settings, categories, products, images, themes, homepage, pages, shipping, tax, payments and a test order), plus a seed script that sets a demo store to a known state through the API, so every chapter can be retaken from the same starting point.
 
 ## Tips
 
-- **Pace it for narration.** Takes come out fast. Record your voice first, then slow down or hold the video to match, or add `wait()` where you'll talk.
+- **Pace it for narration.** Takes come out fast. Slow the mouse and typing with options, add `wait()` where you'll talk, or record your voice first and fit the video to it.
 - **Make steps soft.** Wrap anything that might not match in `soft()`; one changed button shouldn't ruin a take.
 - **Admin screens change.** SaaS apps A/B test their UI. If a flow breaks on a new account, the log and `error.png` show where.
 - **Don't automate around safeguards.** Use `pauseForYou()` for CAPTCHAs, passwords and payment details.

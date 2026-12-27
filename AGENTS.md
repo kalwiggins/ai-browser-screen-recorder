@@ -18,8 +18,12 @@ This repo records scripted screen recordings of websites. The person describes a
 - Never type passwords, card numbers or API keys from a flow, and never script around a CAPTCHA. Use `pauseForYou('...')` and let the person do it in the window (`watch = true`).
 - Keep secrets in `.env` (git-ignored), never in flow files, and never print them.
 
+## Options
+Cursor, mouse speed, typing speed, video size and more are options (`lib/options.mjs`, documented in `docs/OPTIONS.md`). If the person wants a different feel, set `export const options = { ... }` in the flow rather than changing the engine.
+
 ## Files
 - `record.mjs`: the runner (finds the flow, opens the browser, records, saves the MP4).
 - `lib/engine.mjs`: browser, cursor, actor and recorder. Site-agnostic.
+- `lib/options.mjs`: every option and its default, merged from config file, flow and flags.
 - `lib/log.mjs`: copies console output into `logs/`.
 - `examples/`: flows. Site-specific helpers live next to their flows, not in `lib/`.

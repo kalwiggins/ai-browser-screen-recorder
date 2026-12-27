@@ -8,6 +8,7 @@
 //   node record.mjs login https://example.com    open the browser to sign in once, then close it
 //   node record.mjs <flow> --fresh               ask the flow to reset what its last take made
 //   WATCH=1 node record.mjs <flow>               watch it live instead of off screen
+//   node record.mjs --help                       every option (cursor, speed, size, typing...)
 
 import './lib/log.mjs';
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
@@ -15,7 +16,23 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import readline from 'node:readline/promises';
 import { openBrowser, actor, recorder } from './lib/engine.mjs';
+import { loadOptions, flagOptions, helpText } from './lib/options.mjs';
 
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(`Usage:
+  node record.mjs <flow.mjs | name | number> [--fresh] [options]
+  node record.mjs login <url>
+  WATCH=1 node record.mjs <flow>     watch it live
+
+${helpText()}
+
+Examples:
+  node record.mjs examples/hello/flow.mjs --cursor=dot --cursor-speed=1.5
+  node record.mjs my-flow.mjs --width=1280 --height=720 --fps=60 --no-click-ripple
+  node record.mjs my-flow.mjs --cursor=./my-cursor.png --cursor-size=32 --cursor-hotspot=2,2`);
+  process.exit(0);
+}
+try { flagOptions(); } catch (e) { console.error(e.message); process.exit(1); }
 const args = process.argv.slice(2).filter((x) => !x.startsWith('--'));
 const arg = args[0] || '';
 const fresh = process.argv.includes('--fresh');
@@ -25,7 +42,7 @@ mkdirSync(VIDEOS, { recursive: true });
 if (arg === 'login') {
   const url = args[1] || process.env.LOGIN_URL;
   if (!url) { console.error('Which site? node record.mjs login https://your-site.com/login'); process.exit(1); }
-  const { ctx, page } = await openBrowser({ watch: true });
+  const { ctx, page } = await openBrowser({ watch: true, opts: loadOptions() });
   await page.goto(url);
   console.log('\nSign in in the browser window (including any 2-step code).');
   console.log('When you are signed in, close that window. The sign-in is kept in profile/ for later takes.\n');
@@ -56,6 +73,7 @@ const key = path.basename(file, '.mjs');
 process.on('unhandledRejection', (e) => console.log(`   ignored: ${String(e?.message || e).split('\n')[0]}`));
 const flow = await import(pathToFileURL(file).href);
 const watch = process.env.WATCH === '1' || flow.watch === true;
+const opts = loadOptions(flow);
 console.log(`Recording ${flow.title || key}${fresh ? ' (fresh take)' : ''}`);
 
 // Only one recording at a time: they share one browser profile.
@@ -82,9 +100,9 @@ const run = (existsSync(RUN_FILE) ? parseInt(readFileSync(RUN_FILE, 'utf8'), 10)
 writeFileSync(RUN_FILE, String(run));
 const name = `${flow.video || key}-take${String(run).padStart(2, '0')}`;
 
-const { ctx, page } = await openBrowser({ watch });
-const a = actor(page);
-const rec = recorder(ctx, page, { outDir: VIDEOS, name });
+const { ctx, page } = await openBrowser({ watch, opts });
+const a = actor(page, opts);
+const rec = recorder(ctx, page, { outDir: VIDEOS, name, opts });
 let failed = false;
 try {
   a.step('open start page');
@@ -93,9 +111,9 @@ try {
   await page.waitForTimeout(2500);
   await rec.start();
   await a.ensureCursor();
-  await page.waitForTimeout(1500); // a beat at the start to trim later
+  await page.waitForTimeout(opts.startBeat); // a beat at the start to trim later
   await flow.run(a);
-  await page.waitForTimeout(2500); // a beat at the end
+  await page.waitForTimeout(opts.endBeat); // a beat at the end
 } catch (e) {
   failed = true;
   console.error('\nStopped:', e.message);
