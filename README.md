@@ -86,7 +86,24 @@ node record.mjs my-demo.mjs
 
 Locators are [Playwright locators](https://playwright.dev/docs/locators), so `getByRole`, `getByText` and `getByLabel` all work.
 
-**What the actor gives you:** `click`, `hover`, `type`, `clearAndType`, `scroll`, `drag`, `glideTo`, `wait`, `step` (log a label), `soft` (try a step; if the page doesn't match, log "skipped" and keep recording) and `pauseForYou` (stop until you press Enter, for things only you should do, like a CAPTCHA or a password).
+**What the actor gives you:** `click`, `hover`, `type`, `clearAndType`, `scroll`, `drag`, `glideTo`, `highlight`, `caption`, `upload`, `download`, `offCamera`, `wait`, `step` (log a label), `soft` (try a step; if the page doesn't match, log "skipped" and keep recording) and `pauseForYou` (stop until you press Enter, for things only you should do, like a CAPTCHA or a password).
+
+**Files in, files out, and waits you don't want to watch:**
+
+```js
+// Put files in an upload box. No system file dialog opens.
+await upload(page.getByText('Drop images here'), ['a.jpg', 'b.jpg']);
+
+// Click, wait for the site to hand back a file, and keep it. cut: true leaves the wait out of the video.
+const { file, seconds } = await download(() => click(page.getByRole('button', { name: 'Export' })), { cut: true });
+
+// Leave any slow moment out of the video. Captions move up to match.
+await offCamera(() => page.getByText('Report ready').waitFor());
+
+return { file, seconds }; // whatever run() returns is saved as <video>.result.json
+```
+
+`seconds` is how long the site really took, so a video that cuts a wait can still say how long it was. `captions.mjs` joins takes with caption strips and title cards; a part can also be `{ "page": "end-card.html", "seconds": 3 }`, a card drawn from your own HTML, which is how the BulkImagePro example ends on numbers read from the file the site returned. Add `"music": "track.mp3"` to lay a track under the finished video, looped if short and faded out at the end.
 
 **Optional flow exports:** `prepare({ fresh })` runs before the browser opens (check or reset data, for example through the site's API). `watch = true` always shows the window. `signedOut(url)` stops the take if the start page means you're signed out.
 
@@ -127,11 +144,15 @@ Each take gets its own number (`-take01`, `-take02`...), so nothing is overwritt
 - [`examples/hello/`](examples/hello/): a Wikipedia search. No account needed; start here.
 - [`examples/bigcommerce/`](examples/bigcommerce/): a real-world example. This project was built in a day to record a full ecommerce admin tutorial, and those flows are included: 12 flows used for a BigCommerce beginner tutorial (trial sign-up, settings, categories, products, images, themes, homepage, pages, shipping, tax, payments and a test order), plus a seed script that sets a demo store to a known state through the API, so every chapter can be retaken from the same starting point.
 
+- [`examples/bulkimagepro/`](examples/bulkimagepro/): vertical product demos of a free image tool, no account needed. Phone layout enlarged to fill a 9:16 frame, uploads, a processing wait cut out, ads and analytics blocked, and an end card built from the ZIP the tool returned. Put ten photos in `assets/photos`, then `FLOWS_DIR=examples/bulkimagepro/flows node record.mjs crop` and `node examples/bulkimagepro/build.mjs crop`.
+
 ## Tips
 
 - **Pace it for narration.** Takes come out fast. Slow the mouse and typing with options, add `wait()` where you'll talk, or record your voice first and fit the video to it.
 - **Make steps soft.** Wrap anything that might not match in `soft()`; one changed button shouldn't ruin a take.
 - **Admin screens change.** SaaS apps A/B test their UI. If a flow breaks on a new account, the log and `error.png` show where.
+- **Don't count your own takes as visitors.** Set `block` to your analytics and ad hosts.
+- **Be straight about cuts.** If you cut a wait with `offCamera`, say how long it took; `download()` gives you the number.
 - **Don't automate around safeguards.** Use `pauseForYou()` for CAPTCHAs, passwords and payment details.
 
 ## Contributing

@@ -1,0 +1,4 @@
+/* The caption strip above the clip. Text sits low in it, clear of the bar that
+   Reels, Shorts and TikTok draw over the top of a vertical video. */
+.strip{background:#14101f;font-size:58px;font-weight:800;letter-spacing:-.02em;line-height:1.1;align-items:flex-end;padding:0 56px 30px;font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+.strip em{font-style:normal;color:#d9f85a}

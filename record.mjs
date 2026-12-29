@@ -103,7 +103,7 @@ const name = `${flow.video || key}-take${String(run).padStart(2, '0')}`;
 const { ctx, page } = await openBrowser({ watch, opts });
 const a = actor(page, opts);
 const rec = recorder(ctx, page, { outDir: VIDEOS, name, opts });
-let failed = false;
+let failed = false, result;
 try {
   a.step('open start page');
   await page.goto(flow.start, { waitUntil: 'domcontentloaded' });
@@ -112,7 +112,7 @@ try {
   await rec.start();
   await a.ensureCursor();
   await page.waitForTimeout(opts.startBeat); // a beat at the start to trim later
-  await flow.run(a);
+  result = await flow.run(a);
   await page.waitForTimeout(opts.endBeat); // a beat at the end
 } catch (e) {
   failed = true;
@@ -121,8 +121,11 @@ try {
   console.error(`A screenshot of where it stopped is in ${path.relative(process.cwd(), VIDEOS)}/error.png`);
 }
 
-const out = await rec.finish().catch((e) => { console.error('Encoding failed:', e.message); return null; });
+const out = await rec.finish({ captions: a.captions, cuts: a.cuts }).catch((e) => { console.error('Encoding failed:', e.message); return null; });
 if (out) console.log('Video saved:', out);
+// Whatever run() returns (counts, sizes, how long the site took) is kept beside the video,
+// for an end card or a caption to quote.
+if (out && result && typeof result === 'object') writeFileSync(out.replace(/\.mp4$/, '.result.json'), JSON.stringify(result, null, 2));
 if (watch && process.stdin.isTTY) {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   await rl.question('\nPress Enter to close the browser... ');

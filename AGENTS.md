@@ -13,6 +13,10 @@ This repo records scripted screen recordings of websites. The person describes a
 - Wrap optional or fragile steps in `soft('name', async () => ...)` so one mismatch doesn't end the take.
 - Use the actor's `click`, `type` and `hover`, not `page.click` or `locator.fill`: those skip the visible cursor and typing, and the video looks robotic.
 - Add `wait()` beats where the viewer needs a moment to read.
+- For a file upload use `upload(box, files)`, never a click on the box: a click opens the system file dialog, which is not part of the page and hangs an off-screen take. A native `<select>` is the same: `hover` it, then `selectOption`.
+- A wait nobody wants to watch (an export, a render) goes in `offCamera(...)` or `download(..., { cut: true })`. Report the real time it took (`seconds`) in a caption or end card; don't imply it was instant.
+- Return facts from `run()` (file paths, counts, seconds). They are saved as `<video>.result.json` for captions and end cards, so numbers on screen come from the take and not from memory.
+- When recording a live public site, set `block` for its analytics and ad hosts.
 - Put setup and cleanup (creating or deleting test data) in `prepare({ fresh })`, ideally through the site's API, off camera.
 - If the page lives inside an iframe, search both (see `examples/bigcommerce/lib/ui.mjs` for a `find()` helper that checks the page and an iframe and returns the first visible match).
 - Never type passwords, card numbers or API keys from a flow, and never script around a CAPTCHA. Use `pauseForYou('...')` and let the person do it in the window (`watch = true`).
@@ -25,5 +29,7 @@ Cursor, mouse speed, typing speed, video size and more are options (`lib/options
 - `record.mjs`: the runner (finds the flow, opens the browser, records, saves the MP4).
 - `lib/engine.mjs`: browser, cursor, actor and recorder. Site-agnostic.
 - `lib/options.mjs`: every option and its default, merged from config file, flow and flags.
+- `captions.mjs`: joins takes into one video with caption strips, title cards and HTML cards, and writes an `.srt`.
+- `session.mjs`: one browser window kept open for many takes.
 - `lib/log.mjs`: copies console output into `logs/`.
 - `examples/`: flows. Site-specific helpers live next to their flows, not in `lib/`.

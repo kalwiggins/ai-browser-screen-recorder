@@ -14,6 +14,7 @@ Flags are the names below in kebab-case (`cursorSpeed` becomes `--cursor-speed`)
 |---|---|---|
 | `width` | `1920` | Page and video width, in pixels |
 | `height` | `1080` | Page and video height. Try `1080x1920` (width 1080, height 1920) for vertical video |
+| `pageWidth` | `0` | Lays the page out as if the window were this wide, then enlarges it to fill the video. `0` means the same as `width`. With `width` 1080 and `pageWidth` 430 a site shows its phone layout, 2.5 times larger, so it can be read on a phone |
 | `scale` | `2` | Renders at this pixel ratio, then scales down, so text stays sharp. `1` is faster and softer |
 | `fps` | `30` | Output frame rate. `60` for very smooth cursor motion |
 | `quality` | `16` | x264 CRF: lower is sharper and bigger. 14 to 23 is sensible |
@@ -54,6 +55,13 @@ Flags are the names below in kebab-case (`cursorSpeed` becomes `--cursor-speed`)
 | `startBeat` | `1500` | Milliseconds recorded before the flow starts, to trim later |
 | `endBeat` | `2500` | Milliseconds recorded after it ends |
 
+## Privacy and clean takes
+
+| Option | Default | What it does |
+|---|---|---|
+| `block` | none | Requests to refuse, so a take loads no ads and is not counted as a visit by your analytics. A list of address pieces (`"googletagmanager.com"`) or `/regex/`. As a flag: `--block=googletagmanager.com,doubleclick.net` |
+| `redact` | none | Config file only. Pairs of text to swap before the page is painted: `[["Jane Smith", "Demo Store"]]` |
+
 A single step can override some of these too: `click(el, { pause: 1200 })`, `type('slow', { delay: 120 })`.
 
 ## Environment variables
@@ -79,6 +87,9 @@ node record.mjs lesson.mjs --cursor-speed=0.7 --typing-delay=90 --click-pause=90
 
 # Vertical video for Shorts, Reels and TikTok
 node record.mjs app.mjs --width=1080 --height=1920
+
+# Vertical, with the site's phone layout enlarged to fill the frame
+node record.mjs app.mjs --width=1080 --height=1920 --page-width=430 --scale=1
 
 # Silky motion
 node record.mjs demo.mjs --fps=60 --smoothness=2

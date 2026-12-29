@@ -7,3 +7,5 @@ assets/
 .run-count
 .recording.lock
 .DS_Store
+recorder.config.json
+.session-*
