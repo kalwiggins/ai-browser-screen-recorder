@@ -86,7 +86,7 @@ while (open) {
     if (page && await isCheck(page)) console.log('HUMAN CHECK is showing: a person needs to complete it in the window.');
     await page?.screenshot({ path: path.join(VIDEOS, 'error.png'), scale: 'css' }).catch(() => {});
   }
-  const out = await rec?.finish({ captions: a.captions }).catch((e) => { ok = false; console.log(`Encoding failed: ${e.message}`); });
+  const out = await rec?.finish({ captions: a.captions, cuts: a.cuts }).catch((e) => { ok = false; console.log(`Encoding failed: ${e.message}`); });
   if (out) console.log('Video saved:', out);
   if (page && !(await isCheck(page))) await page.close().catch(() => {}); // leave a check open for the person
   console.log = real;

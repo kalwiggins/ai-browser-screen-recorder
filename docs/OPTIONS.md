@@ -60,7 +60,7 @@ Flags are the names below in kebab-case (`cursorSpeed` becomes `--cursor-speed`)
 | Option | Default | What it does |
 |---|---|---|
 | `block` | none | Requests to refuse, so a take loads no ads and is not counted as a visit by your analytics. A list of address pieces (`"googletagmanager.com"`) or `/regex/`. As a flag: `--block=googletagmanager.com,doubleclick.net` |
-| `redact` | none | Config file only. Pairs of text to swap before the page is painted: `[["Jane Smith", "Demo Store"]]` |
+| `redact` | none | Config file only. Pairs of text to swap before the page is painted: `[["Jane Smith", "Demo Store"]]`. It covers text on the page only: not what is typed into form fields, not placeholders, not text split across elements, not images. The pairs are visible to the page's own scripts, so use it on sites you trust, and check a take before sharing it |
 
 A single step can override some of these too: `click(el, { pause: 1200 })`, `type('slow', { delay: 120 })`.
 
