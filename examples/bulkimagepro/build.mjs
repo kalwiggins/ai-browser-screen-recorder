@@ -65,7 +65,8 @@ const spec = {
   height: 1920,
   css: path.relative(VIDEOS, path.join(here, 'look.css')),
   captions: 'top',
-  ...(process.env.MUSIC ? { music: path.resolve(process.env.MUSIC) } : {}), // MUSIC=track.mp3 lays a track under it
+  // MUSIC=track.mp3 lays a track under it; MUSIC_VOLUME=0.3 sets how loud (default 0.5)
+  ...(process.env.MUSIC ? { music: { file: path.resolve(process.env.MUSIC), volume: Number(process.env.MUSIC_VOLUME) || 0.5 } } : {}),
   parts: [
     { clip: `${take}.mp4` },
     { page: `${take}-end.html`, seconds: 3.2, says: `${card.big} ${card.label}. ${card.lines.join('. ')}. bulkimagepro.com` },
